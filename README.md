@@ -26,15 +26,44 @@ Watches OLX Poland for the three fastest gaming CPUs you can drop into an AM4 mo
 
 The first check just records what is already on OLX; alerts start from the second check, so you don't get 50 notifications at once.
 
+## Setup (Mac)
+
+1. **Download:** on the repo's GitHub page click the green **Code** button -> **Download ZIP**.
+2. **Move it to your home folder.** The ZIP unzips into a folder with a long name in Downloads. Rename it to `cpu-tracker` and drag it into your home folder (the one with the house icon in Finder). This matters: macOS doesn't let background tasks read files in Desktop, Documents, Downloads or iCloud Drive.
+3. **Open Terminal** (Cmd+Space, type *Terminal*, press Enter) and run:
+   ```
+   cd ~/cpu-tracker
+   python3 --version
+   ```
+   If a window pops up offering to install the *command line developer tools*, click **Install**, wait for it to finish (a few minutes), then run `python3 --version` again. Any version 3.7 or newer works.
+4. **Run the setup:**
+   ```
+   bash setup_mac.sh
+   ```
+   This checks OLX once, opens `report.html` in your browser, then schedules a check every hour (it keeps going after restarts and catches up when your Mac wakes from sleep).
+
+Useful commands afterwards (in Terminal, from `~/cpu-tracker`):
+
+| What | Command |
+|---|---|
+| Check right now | `python3 cpu_tracker.py` |
+| Open the latest report | `open report.html` |
+| See what the hourly checks did | `tail -50 data/tracker.log` |
+| Stop the hourly checks | `bash setup_mac.sh --remove` |
+
+After you change `check_interval_minutes` in `config.json`, run `bash setup_mac.sh` again so the schedule picks it up.
+
+> If you installed Python from python.org and get a `CERTIFICATE_VERIFY_FAILED` error, open Finder -> Applications -> Python 3.x and double-click **Install Certificates.command**, then try again.
+
 ## Setup (Windows)
 
-1. Install Python 3.10 or newer from https://www.python.org/downloads/ (tick **"Add python.exe to PATH"** in the installer).
+1. Install Python 3.7 or newer from https://www.python.org/downloads/ (tick **"Add python.exe to PATH"** in the installer).
 2. Download this repo (green **Code** button -> **Download ZIP**) and unzip it, e.g. to `C:\cpu-tracker`.
 3. Double-click **`run_tracker.bat`**. It checks OLX once, prints the results and opens `report.html`.
 
 No extra packages are needed.
 
-## Run it automatically
+## Run it automatically (Windows / Linux)
 
 **Option A - leave a window open:**
 ```
@@ -49,7 +78,7 @@ schtasks /Create /TN "OLX CPU Tracker" /SC HOURLY /TR "python C:\cpu-tracker\cpu
 ```
 Remove it later with `schtasks /Delete /TN "OLX CPU Tracker" /F`.
 
-**Linux / macOS (cron, every hour):**
+**Linux (cron, every hour):**
 ```
 0 * * * * cd /path/to/Gaming-CPU && /usr/bin/python3 cpu_tracker.py >> data/cron.log 2>&1
 ```

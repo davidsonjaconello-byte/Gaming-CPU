@@ -430,7 +430,11 @@ def run_once(cfg: dict, fetch=fetch_json) -> RunResult:
             result.listings.extend(search_cpu(cpu, cfg, fetch))
         except (urllib.error.URLError, OSError, ValueError) as e:
             failed.add(cpu["name"])
-            result.errors.append(f"Could not search OLX for {cpu['name']}: {e}")
+            msg = f"Could not search OLX for {cpu['name']}: {e}"
+            if "CERTIFICATE_VERIFY_FAILED" in str(e):
+                msg += ("\n  Fix (Mac with Python from python.org): open Finder > Applications > "
+                        "Python 3.x and double-click 'Install Certificates.command', then try again.")
+            result.errors.append(msg)
 
     searched = {c["name"] for c in cfg["cpus"]} - failed
     if not searched:
