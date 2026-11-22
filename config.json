@@ -1,0 +1,46 @@
+{
+  "cpus": [
+    {
+      "name": "AMD Ryzen 7 5800X3D",
+      "rank": 1,
+      "query": "5800x3d",
+      "match": "5800\\s*-?\\s*x\\s*3\\s*d",
+      "target_price_pln": 1100
+    },
+    {
+      "name": "AMD Ryzen 7 5700X3D",
+      "rank": 2,
+      "query": "5700x3d",
+      "match": "5700\\s*-?\\s*x\\s*3\\s*d",
+      "target_price_pln": 800
+    },
+    {
+      "name": "AMD Ryzen 5 5600X3D",
+      "rank": 3,
+      "query": "5600x3d",
+      "match": "5600\\s*-?\\s*x\\s*3\\s*d",
+      "target_price_pln": 650
+    }
+  ],
+
+  "condition": "any",
+  "min_price_pln": 200,
+  "exclude_words": [
+    "kupię", "kupie", "skupuję", "skupuje", "szukam", "zamienię", "zamienie",
+    "zestaw", "płyta", "plyta", "komputer", "pc gamingowy", "laptop",
+    "uszkodzony", "uszkodzona", "na części", "na czesci", "chłodzenie", "chlodzenie",
+    "pudełko", "pudelko", "box only", "samo pudełko"
+  ],
+
+  "max_pages_per_cpu": 4,
+  "request_delay_seconds": 2,
+  "check_interval_minutes": 60,
+
+  "notify": {
+    "ntfy_topic": "",
+    "ntfy_server": "https://ntfy.sh",
+    "on_new_listing": true,
+    "on_price_drop": true,
+    "only_at_or_below_target": false
+  }
+}
